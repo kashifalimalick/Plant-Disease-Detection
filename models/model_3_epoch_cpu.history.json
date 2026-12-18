@@ -1,0 +1,40 @@
+{
+  "device": "CPU (24 threads)",
+  "epochs": 3,
+  "batch_size": 32,
+  "train_images": 49984,
+  "total_minutes": 43.53,
+  "best_val_acc": 0.9988794326782227,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9841032526938772,
+      "train_acc": 0.9062700064020487,
+      "val_loss": 0.1424426110206422,
+      "val_acc": 0.9850327968597412,
+      "val_plant_acc": 0.9916760325431824,
+      "val_disease_acc": 0.9907955527305603,
+      "secs": 863.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6864118401280744,
+      "train_acc": 0.9870558578745199,
+      "val_loss": 0.11779046744675908,
+      "val_acc": 0.9975988268852234,
+      "val_plant_acc": 0.9996798634529114,
+      "val_disease_acc": 0.9976788759231567,
+      "secs": 872.6
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.653088870946027,
+      "train_acc": 0.995758642765685,
+      "val_loss": 0.10994781576882978,
+      "val_acc": 0.9988794326782227,
+      "val_plant_acc": 0.9999199509620667,
+      "val_disease_acc": 0.998959481716156,
+      "secs": 875.4
+    }
+  ]
+}

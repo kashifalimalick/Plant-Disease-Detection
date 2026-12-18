@@ -1,0 +1,10 @@
+# CPU-only PyTorch (for a laptop without an NVIDIA GPU)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+torchvision>=0.17
+numpy
+pillow
+matplotlib
+flask
+jupyter
+gunicorn

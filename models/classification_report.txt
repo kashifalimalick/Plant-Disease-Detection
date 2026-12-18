@@ -1,0 +1,28 @@
+plant / disease                          precision  recall     f1  images
+Apple / Apple Scab                          1.0000  1.0000 1.0000     504
+Apple / Black Rot                           1.0000  1.0000 1.0000     497
+Apple / Cedar Apple Rust                    1.0000  1.0000 1.0000     440
+Apple / Healthy                             1.0000  1.0000 1.0000     502
+Cherry / Healthy                            1.0000  1.0000 1.0000     456
+Cherry / Powdery Mildew                     1.0000  1.0000 1.0000     420
+Corn / Common Rust                          0.9979  1.0000 0.9990     477
+Corn / Gray Leaf Spot                       0.9951  0.9976 0.9963     410
+Corn / Healthy                              1.0000  1.0000 1.0000     465
+Corn / Northern Leaf Blight                 0.9979  0.9937 0.9958     477
+Grape / Black Rot                           1.0000  1.0000 1.0000     472
+Grape / Esca                                1.0000  1.0000 1.0000     480
+Grape / Healthy                             1.0000  1.0000 1.0000     423
+Grape / Leaf Blight                         1.0000  1.0000 1.0000     430
+Peach / Bacterial Spot                      1.0000  1.0000 1.0000     459
+Peach / Healthy                             1.0000  1.0000 1.0000     432
+Pepper / Bacterial Spot                     1.0000  1.0000 1.0000     478
+Pepper / Healthy                            1.0000  1.0000 1.0000     497
+Potato / Early Blight                       1.0000  1.0000 1.0000     485
+Potato / Healthy                            1.0000  1.0000 1.0000     456
+Potato / Late Blight                        1.0000  1.0000 1.0000     485
+Strawberry / Healthy                        1.0000  1.0000 1.0000     456
+Strawberry / Leaf Scorch                    1.0000  1.0000 1.0000     444
+Tomato / Bacterial Spot                     1.0000  1.0000 1.0000     425
+Tomato / Early Blight                       1.0000  1.0000 1.0000     480
+Tomato / Healthy                            0.9979  1.0000 0.9990     481
+Tomato / Late Blight                        1.0000  0.9978 0.9989     463

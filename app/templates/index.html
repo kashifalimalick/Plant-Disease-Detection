@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant Disease Detector</title>
+<style>
+  :root {
+    --bg: #f4f7f2; --card: #ffffff; --text: #1f2a1f; --muted: #5f6b5f; --border: #dbe3d6;
+    --green: #2e7d32; --green-soft: #e6f2e6; --red: #c0392b; --red-soft: #fbeae8; --amber: #9a6700; --amber-soft: #fff4d6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .drop { border: 2px dashed var(--border); border-radius: 10px; padding: 28px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+  .drop:hover, .drop.drag { border-color: var(--green); background: var(--green-soft); }
+  .drop input { display: none; }
+  .drop p { margin: 6px 0; color: var(--muted); }
+  .drop strong { color: var(--text); }
+  #preview { max-height: 220px; max-width: 100%; border-radius: 8px; margin-top: 12px; display: none; }
+  .actions { margin-top: 16px; display: flex; gap: 12px; align-items: center; }
+  button { background: var(--green); color: #fff; border: 0; border-radius: 8px; padding: 11px 22px; font-size: 1rem; cursor: pointer; }
+  button:disabled { background: #9bb59c; cursor: not-allowed; }
+  #fname { color: var(--muted); font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .error { background: var(--red-soft); color: var(--red); border-radius: 8px; padding: 12px 14px; margin-bottom: 20px; }
+  .result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: start; }
+  .result img { width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+  .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 4px; }
+  .value { font-size: 1.5rem; font-weight: 600; }
+  .row { margin-bottom: 18px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .85rem; font-weight: 600; margin-left: 8px; vertical-align: middle; }
+  .badge.ok { background: var(--green-soft); color: var(--green); }
+  .badge.bad { background: var(--red-soft); color: var(--red); }
+  .bar { height: 8px; background: #edf1ea; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .bar span { display: block; height: 100%; background: var(--green); }
+  .bar.bad span { background: var(--red); }
+  .conf { font-size: .9rem; color: var(--muted); margin-top: 4px; }
+  .warn { background: var(--amber-soft); color: var(--amber); border-radius: 8px; padding: 10px 12px; font-size: .9rem; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  td { padding: 7px 4px; border-top: 1px solid var(--border); }
+  td:last-child { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  footer { color: var(--muted); font-size: .85rem; line-height: 1.6; }
+  @media (max-width: 680px) { .result { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🌿 Plant Disease Detector</h1>
+  <p class="sub">Upload a photo of a single leaf. The model predicts the plant and its disease.</p>
+
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <form class="card" method="post" enctype="multipart/form-data" id="form">
+    <label class="drop" id="drop">
+      <input type="file" name="image" id="file" accept="image/*">
+      <p><strong>Click to choose a photo</strong> or drag it here</p>
+      <p>JPG or PNG, up to 10 MB</p>
+      <img id="preview" alt="Selected image preview">
+    </label>
+    <div class="actions">
+      <button type="submit" id="submit" disabled>Predict</button>
+      <span id="fname"></span>
+    </div>
+  </form>
+
+  {% if result %}
+  <div class="card result">
+    <img src="{{ image_url }}" alt="Uploaded leaf">
+    <div>
+      {% if result.low_confidence %}
+      <div class="warn">Low confidence. This photo may not be one of the supported plants, or the leaf is unclear.</div>
+      {% endif %}
+      <div class="row">
+        <div class="label">Plant</div>
+        <div class="value">{{ result.plant }}</div>
+        <div class="bar"><span style="width: {{ (result.plant_confidence * 100)|round(1) }}%"></span></div>
+        <div class="conf">{{ "%.1f"|format(result.plant_confidence * 100) }}% confidence</div>
+      </div>
+      <div class="row">
+        <div class="label">Disease</div>
+        <div class="value">{{ result.disease }}
+          {% if result.is_healthy %}<span class="badge ok">Healthy</span>{% else %}<span class="badge bad">Diseased</span>{% endif %}
+        </div>
+        <div class="bar {% if not result.is_healthy %}bad{% endif %}"><span style="width: {{ (result.disease_confidence * 100)|round(1) }}%"></span></div>
+        <div class="conf">{{ "%.1f"|format(result.disease_confidence * 100) }}% confidence</div>
+      </div>
+      <div class="label">Top predictions</div>
+      <table>
+        {% for t in result.top %}
+        <tr><td>{{ t.plant }} / {{ t.disease }}</td><td>{{ "%.1f"|format(t.confidence * 100) }}%</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
+  <footer>
+    Supported plants: {{ plants|join(", ") }}.<br>
+    Model: {{ info.file }}, trained on {{ info.trained_on }}
+    {% if info.val_acc %}(validation accuracy {{ "%.2f"|format(info.val_acc * 100) }}%){% endif %}. Running on {{ info.device }}.
+  </footer>
+</div>
+
+<script>
+  const file = document.getElementById("file"), drop = document.getElementById("drop"),
+        preview = document.getElementById("preview"), submit = document.getElementById("submit"),
+        fname = document.getElementById("fname"), form = document.getElementById("form");
+
+  function show(f) {
+    if (!f) return;
+    fname.textContent = f.name;
+    submit.disabled = false;
+    preview.src = URL.createObjectURL(f);
+    preview.style.display = "inline-block";
+  }
+  file.addEventListener("change", () => show(file.files[0]));
+  ["dragenter", "dragover"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove("drag"); }));
+  drop.addEventListener("drop", ev => {
+    if (ev.dataTransfer.files.length) { file.files = ev.dataTransfer.files; show(file.files[0]); }
+  });
+  form.addEventListener("submit", () => { submit.disabled = true; submit.textContent = "Predicting…"; });
+</script>
+</body>
+</html>

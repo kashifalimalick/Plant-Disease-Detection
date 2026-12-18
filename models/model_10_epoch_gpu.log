@@ -1,0 +1,63 @@
+Training efficientnet_b0 on: NVIDIA GeForce RTX 4090
+epochs=10  batch_size=128  lr=0.001  train_images=49984  valid_images=12494  mixed_precision=True
+  epoch 1 [  78/390]  loss 2.8602  acc 0.4108  |   927 img/s | epoch time left ~0.7 min
+  epoch 1 [ 156/390]  loss 2.0762  acc 0.6425  |  1334 img/s | epoch time left ~0.4 min
+  epoch 1 [ 234/390]  loss 1.6402  acc 0.7524  |  1563 img/s | epoch time left ~0.2 min
+  epoch 1 [ 312/390]  loss 1.4125  acc 0.8085  |  1709 img/s | epoch time left ~0.1 min
+  epoch 1 [ 390/390]  loss 1.2746  acc 0.8422  |  1811 img/s | epoch time left ~0.0 min
+Epoch  1/10 | train loss 1.2746 acc 0.8422 | val loss 0.1452 acc 0.9848 plant 0.9960 disease 0.9867 | 34s  <- best, saved
+  epoch 2 [  78/390]  loss 0.7161  acc 0.9772  |  1976 img/s | epoch time left ~0.3 min
+  epoch 2 [ 156/390]  loss 0.7110  acc 0.9799  |  2158 img/s | epoch time left ~0.2 min
+  epoch 2 [ 234/390]  loss 0.7034  acc 0.9825  |  2227 img/s | epoch time left ~0.1 min
+  epoch 2 [ 312/390]  loss 0.7002  acc 0.9831  |  2263 img/s | epoch time left ~0.1 min
+  epoch 2 [ 390/390]  loss 0.6978  acc 0.9839  |  2287 img/s | epoch time left ~0.0 min
+Epoch  2/10 | train loss 0.6978 acc 0.9839 | val loss 0.1101 acc 0.9938 plant 0.9982 disease 0.9947 | 24s  <- best, saved
+  epoch 3 [  78/390]  loss 0.6808  acc 0.9882  |  2096 img/s | epoch time left ~0.3 min
+  epoch 3 [ 156/390]  loss 0.6773  acc 0.9884  |  2227 img/s | epoch time left ~0.2 min
+  epoch 3 [ 234/390]  loss 0.6763  acc 0.9885  |  2274 img/s | epoch time left ~0.1 min
+  epoch 3 [ 312/390]  loss 0.6743  acc 0.9894  |  2299 img/s | epoch time left ~0.1 min
+  epoch 3 [ 390/390]  loss 0.6735  acc 0.9894  |  2318 img/s | epoch time left ~0.0 min
+Epoch  3/10 | train loss 0.6735 acc 0.9894 | val loss 0.0991 acc 0.9965 plant 0.9996 disease 0.9966 | 24s  <- best, saved
+  epoch 4 [  78/390]  loss 0.6602  acc 0.9935  |  1980 img/s | epoch time left ~0.3 min
+  epoch 4 [ 156/390]  loss 0.6597  acc 0.9936  |  2161 img/s | epoch time left ~0.2 min
+  epoch 4 [ 234/390]  loss 0.6608  acc 0.9931  |  2229 img/s | epoch time left ~0.1 min
+  epoch 4 [ 312/390]  loss 0.6612  acc 0.9928  |  2263 img/s | epoch time left ~0.1 min
+  epoch 4 [ 390/390]  loss 0.6604  acc 0.9930  |  2287 img/s | epoch time left ~0.0 min
+Epoch  4/10 | train loss 0.6604 acc 0.9930 | val loss 0.1128 acc 0.9954 plant 0.9992 disease 0.9959 | 24s
+  epoch 5 [  78/390]  loss 0.6554  acc 0.9951  |  1984 img/s | epoch time left ~0.3 min
+  epoch 5 [ 156/390]  loss 0.6546  acc 0.9950  |  2163 img/s | epoch time left ~0.2 min
+  epoch 5 [ 234/390]  loss 0.6528  acc 0.9953  |  2230 img/s | epoch time left ~0.1 min
+  epoch 5 [ 312/390]  loss 0.6521  acc 0.9955  |  2265 img/s | epoch time left ~0.1 min
+  epoch 5 [ 390/390]  loss 0.6512  acc 0.9958  |  2289 img/s | epoch time left ~0.0 min
+Epoch  5/10 | train loss 0.6512 acc 0.9958 | val loss 0.0996 acc 0.9989 plant 0.9998 disease 0.9990 | 24s  <- best, saved
+  epoch 6 [  78/390]  loss 0.6468  acc 0.9967  |  2059 img/s | epoch time left ~0.3 min
+  epoch 6 [ 156/390]  loss 0.6454  acc 0.9973  |  2204 img/s | epoch time left ~0.2 min
+  epoch 6 [ 234/390]  loss 0.6453  acc 0.9972  |  2258 img/s | epoch time left ~0.1 min
+  epoch 6 [ 312/390]  loss 0.6454  acc 0.9971  |  2283 img/s | epoch time left ~0.1 min
+  epoch 6 [ 390/390]  loss 0.6452  acc 0.9972  |  2303 img/s | epoch time left ~0.0 min
+Epoch  6/10 | train loss 0.6452 acc 0.9972 | val loss 0.1108 acc 0.9986 plant 0.9998 disease 0.9988 | 24s
+  epoch 7 [  78/390]  loss 0.6442  acc 0.9974  |  2021 img/s | epoch time left ~0.3 min
+  epoch 7 [ 156/390]  loss 0.6444  acc 0.9972  |  2184 img/s | epoch time left ~0.2 min
+  epoch 7 [ 234/390]  loss 0.6434  acc 0.9974  |  2245 img/s | epoch time left ~0.1 min
+  epoch 7 [ 312/390]  loss 0.6428  acc 0.9976  |  2276 img/s | epoch time left ~0.1 min
+  epoch 7 [ 390/390]  loss 0.6420  acc 0.9978  |  2297 img/s | epoch time left ~0.0 min
+Epoch  7/10 | train loss 0.6420 acc 0.9978 | val loss 0.1091 acc 0.9989 plant 0.9999 disease 0.9989 | 24s
+  epoch 8 [  78/390]  loss 0.6398  acc 0.9986  |  1992 img/s | epoch time left ~0.3 min
+  epoch 8 [ 156/390]  loss 0.6399  acc 0.9983  |  2166 img/s | epoch time left ~0.2 min
+  epoch 8 [ 234/390]  loss 0.6397  acc 0.9985  |  2232 img/s | epoch time left ~0.1 min
+  epoch 8 [ 312/390]  loss 0.6395  acc 0.9985  |  2266 img/s | epoch time left ~0.1 min
+  epoch 8 [ 390/390]  loss 0.6395  acc 0.9985  |  2290 img/s | epoch time left ~0.0 min
+Epoch  8/10 | train loss 0.6395 acc 0.9985 | val loss 0.1020 acc 0.9993 plant 0.9999 disease 0.9994 | 24s  <- best, saved
+  epoch 9 [  78/390]  loss 0.6380  acc 0.9990  |  2094 img/s | epoch time left ~0.3 min
+  epoch 9 [ 156/390]  loss 0.6374  acc 0.9993  |  2227 img/s | epoch time left ~0.2 min
+  epoch 9 [ 234/390]  loss 0.6374  acc 0.9993  |  2274 img/s | epoch time left ~0.1 min
+  epoch 9 [ 312/390]  loss 0.6373  acc 0.9992  |  2297 img/s | epoch time left ~0.1 min
+  epoch 9 [ 390/390]  loss 0.6373  acc 0.9992  |  2315 img/s | epoch time left ~0.0 min
+Epoch  9/10 | train loss 0.6373 acc 0.9992 | val loss 0.1026 acc 0.9996 plant 1.0000 disease 0.9996 | 24s  <- best, saved
+  epoch 10 [  78/390]  loss 0.6374  acc 0.9987  |  2035 img/s | epoch time left ~0.3 min
+  epoch 10 [ 156/390]  loss 0.6366  acc 0.9991  |  2193 img/s | epoch time left ~0.2 min
+  epoch 10 [ 234/390]  loss 0.6366  acc 0.9992  |  2251 img/s | epoch time left ~0.1 min
+  epoch 10 [ 312/390]  loss 0.6365  acc 0.9992  |  2283 img/s | epoch time left ~0.1 min
+  epoch 10 [ 390/390]  loss 0.6365  acc 0.9993  |  2304 img/s | epoch time left ~0.0 min
+Epoch 10/10 | train loss 0.6365 acc 0.9993 | val loss 0.1025 acc 0.9993 plant 1.0000 disease 0.9993 | 24s
+Finished in 4.2 min | best val acc 0.9996 | model: model_10_epoch_gpu.pt
